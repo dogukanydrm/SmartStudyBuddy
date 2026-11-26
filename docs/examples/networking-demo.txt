@@ -1,0 +1,15 @@
+Computer Network Fundamentals
+
+A computer network connects devices so they can exchange information and share resources. A local area network, or LAN, covers a limited area such as a home, classroom, or office. A wide area network, or WAN, links networks across larger distances. The internet connects many independently operated networks.
+
+An Ethernet switch forwards frames within a local network using MAC addresses. A router forwards IP packets between networks. A home router often combines routing, switching, wireless access, and other functions in one device, but these functions have different purposes.
+
+An IP address identifies a network interface for communication. A subnet mask or prefix length describes which part of an address identifies its network. Devices send traffic for remote networks to a default gateway. DHCP can supply an IP address, subnet information, a default gateway, and DNS server settings automatically.
+
+DNS translates human-readable domain names into records such as IP addresses. Resolving a name and reaching the destination are separate steps. If a device can reach an IP address but cannot resolve a domain name, DNS configuration is one useful place to investigate.
+
+TCP provides an ordered, reliable byte stream between applications. It detects missing data and can retransmit it. UDP sends datagrams without guaranteeing delivery or order. Applications choose a transport based on their needs; some protocols add reliability mechanisms above UDP. Port numbers help direct network traffic to the intended application or service.
+
+Network security uses several complementary controls. A firewall allows or blocks traffic according to rules. Encryption protects information in transit when correctly configured. Strong authentication and timely software updates reduce other risks. No single control guarantees that a network is secure.
+
+Troubleshooting should follow a clear sequence. Check the cable or wireless connection, inspect the device's IP configuration, test access to the gateway, and then test remote connectivity and name resolution. Record the symptoms, the checks performed, and the results. Change one relevant setting at a time so the effect of each change can be understood.

@@ -8,7 +8,7 @@ I defined the application concept and intended learning workflows, and specified
 
 ## Study workflow
 
-1. Upload a text-based PDF or UTF-8 TXT file.
+1. Upload a text-based PDF or UTF-8 TXT file, or select **Try the included networking sample**.
 2. Select an installed Ollama model and choose English, Turkish, or automatic language selection.
 3. Review a bullet-point summary and frequently occurring key terms.
 4. Practice with generated questions, reveal answers, or request feedback on your answer.
@@ -22,7 +22,7 @@ Python, Streamlit, Ollama, PyPDF2, Requests, and python-dotenv.
 
 ## Run locally
 
-Use Python 3.9 or newer and install [Ollama](https://ollama.com/). Ensure Ollama is running and download the model used by the application's default settings:
+Use Python with a compatible Streamlit installation (verified locally with Python 3.14 and Streamlit 1.66.1), and install [Ollama](https://ollama.com/). Ensure Ollama is running and download the model used by the application's default settings:
 
 ```sh
 ollama pull llama3.2
@@ -67,30 +67,37 @@ The model name in the sidebar must match a model installed in Ollama. Keep `.env
 - Key terms use word frequency and a small English/Turkish stopword list. Automatic language selection uses a heuristic.
 - Quiz parsing and grading depend on model output. Grades are study feedback, not formal assessment.
 - The Difficulty control is passed to answer grading; it does not regenerate the quiz at a different difficulty.
-- With Auto Run enabled, interface interactions can trigger generation again. Disable it to use the individual action buttons.
+- Auto Run generates once per document or model setting change. Answer entry and answer reveal do not regenerate the summary or quiz. Turn it off to regenerate individual results or retry after an error.
 
 With the default local Ollama address, model requests go to your own machine. Changing `OLLAMA_URL` changes the destination receiving document text. Local setup and access controls still matter.
 
 ## Test status
 
-The repository contains tests for language selection, quiz parsing, and evidence extraction. However, `tests/test_core.py` imports `evidence.find_evidence`, and the current repository does not contain that module. The full test suite is therefore not ready to pass as checked in.
+The tests cover language selection, quiz parsing, exports, repeatable text extraction, empty documents, and study workflow behavior. Model calls are mocked in automated workflow tests; these tests do not measure generated-answer accuracy.
 
-After that missing-module issue is resolved, the test command is:
+Local verification on 26 November 2026: **11 tests passed**. PyPDF2 emitted a deprecation warning; migration to its maintained successor remains future work.
 
 ```sh
-python -m pip install pytest
+python -m pip install -r requirements-dev.txt
 python -m pytest tests/
 ```
 
 ## Screenshots
 
-Verified application screenshots have not yet been added. The workflow above describes the current implementation; no mock interface images are presented as application output.
+Captured from the running application using the included [networking sample](docs/examples/networking-demo.txt), the local `llama3.2` model, English output, and temperature 0.5. These are actual generated results; output can vary between runs.
+
+### Summary
+
+![SmartStudyBuddy displaying a generated summary with local Ollama settings](docs/screenshots/summary.jpg)
+
+### Quiz study mode
+
+![SmartStudyBuddy displaying ten generated networking questions with answers revealed](docs/screenshots/quiz.jpg)
 
 ## Next improvements
 
-- Resolve the missing evidence module and align the tests with supported features.
-- Add real screenshots using a non-sensitive sample document.
-- Improve handling of empty or scanned documents and repeated generation during study mode.
+- Expand PDF extraction and quiz-format test coverage.
+- Improve model-output validation and study feedback.
 - Explore source evidence and progress tracking as future features.
 
 ## Author and license
